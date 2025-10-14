@@ -1,6 +1,6 @@
 [package]
 name = "protoc-gen-tonic"
-version = "0.3.0"
+version = "0.4.1"
 authors = ["Marcus Griep <marcus@griep.us>"]
 description = "Protocol Buffers compiler plugin for gRPC services powered by Prost! and Tonic"
 repository = "https://github.com/neoeinstein/protoc-gen-prost"
@@ -16,17 +16,14 @@ exclude = ["proto"]
 # See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
 
 [dependencies]
-heck = "0.4.0"
+heck = "0.5.0"
 prettyplease = "0.2.9"
-prost-build = { version = "0.11.8", default-features = false }
-prost-types = { version = "0.11.8", default-features = false }
-prost = { version = "0.11.8", default-features = false, features = ["std"] }
-protoc-gen-prost = { version = "0.2.0", path = "../protoc-gen-prost" }
-regex = { version = "1.5.5", default-features = false }
+proc-macro2 = "1.0"
+prost-build.workspace = true
+prost-types.workspace = true
+prost.workspace = true
+protoc-gen-prost = { version = "0.4.0", path = "../protoc-gen-prost" }
+quote = "1.0"
+regex.workspace = true
 syn = { version = "2.0.22", features = ["parsing", "full"] }
-tonic-build = { version = "0.9.2", features = [] }
-
-[profile.release]
-codegen-units = 1
-lto = "fat"
-debug = true
+tonic-build.workspace = true
